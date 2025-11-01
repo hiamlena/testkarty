@@ -1,0 +1,9 @@
+# ОТКЛЮЧИТЬ КЭШ ДЛЯ ВСЕХ ФАЙЛОВ В /map
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://api-maps.yandex.ru https://yastatic.net https://*.yastatic.net https://*.yandex.net; script-src-elem 'self' https://api-maps.yandex.ru https://yastatic.net https://*.yastatic.net https://*.yandex.net; connect-src 'self' https://api-maps.yandex.ru https://yastatic.net https://*.yastatic.net https://geocode-maps.yandex.ru https://router-maps.yandex.ru; img-src 'self' data: blob: https://yastatic.net https://*.yastatic.net https://*.yandex.ru https://*.yandex.net https://*.maps.yandex.net https://core-renderer-tiles.maps.yandex.net; style-src 'self' 'unsafe-inline' https://yastatic.net https://*.yastatic.net; font-src 'self' data: https://yastatic.net https://*.yastatic.net; worker-src blob:; report-uri /map/csp-report.php; report-to csp-endpoint"
+Header always set Report-To "{\"group\":\"csp-endpoint\",\"max_age\":10800,\"endpoints\":[{\"url\":\"/map/csp-report.php\"}]}"
+</IfModule>
+
+# Отключить ETag
+Header unset ETag
+FileETag None
